@@ -1134,11 +1134,40 @@ window.AVS = (function () {
     address: 'Road No. 5, Green Valley, Banjara Hills, Hyderabad', site: 'ashvamedhaai.com',
   };
 
+  /* ── readable value for one input field ── */
+  function fieldLabel(f, vals) { return typeof f.label === 'function' ? f.label(vals) : f.label; }
+  function fieldText(f, v) {
+    if (f.type === 'money') return fmtC(v);
+    if (f.type === 'pct') return (+v).toFixed(2).replace(/\.?0+$/, '') + '%';
+    if (f.type === 'yrs') return v + ' years';
+    if (f.type === 'tog') return v ? 'Yes' : 'No';
+    if (f.type === 'seg' || f.type === 'sel') { const o = (f.options || []).find(o => o.v === v); return o ? o.label : String(v); }
+    return String(v);
+  }
+  function visibleFields(sec) {
+    return (sec.cfg.fields || []).concat(sec.cfg.adv || []).filter(f => f && !(f.showIf && !f.showIf(sec.vals)));
+  }
+  function plain(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  /* ── WhatsApp message pre-filled with the visitor's inputs + results ── */
   function waLink(calc) {
-    const t = calc && calc.sections && calc.sections[0] ? calc.sections[0].cfg.title : 'a calculator';
-    return 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(
-      "Hi Manoj, I was using the " + t + " on your website and I'd like to talk through my numbers."
-    );
+    const secs = (calc && calc.sections) || [];
+    const first = secs[0] ? plain(secs[0].cfg.title) : 'a calculator';
+    const L = ['Hi Manoj, I used the ' + first + ' on ' + CFG.site + '. Here are my numbers:'];
+    secs.forEach((sec, i) => {
+      if (!sec.res) return;
+      L.push('');
+      L.push('*' + plain(sec.cfg.title) + '*');
+      visibleFields(sec).forEach(f => { if (sec.vals[f.k] != null) L.push('• ' + plain(fieldLabel(f, sec.vals)) + ': ' + fieldText(f, sec.vals[f.k])); });
+      const r = sec.res;
+      if (r.hero) L.push('➡️ ' + plain(r.hero.label) + ': *' + plain((r.hero.fmt || String)(r.hero.value)) + '*');
+      (r.tiles || []).filter(Boolean).slice(0, 4).forEach(tl => L.push('   – ' + plain(tl.k) + ': ' + plain(tl.v)));
+      if (r.verdict) L.push('   ' + plain((r.verdict.icon || '') + ' ' + (r.verdict.title || '') + (r.verdict.text || '')));
+    });
+    L.push('');
+    L.push("I'd like to talk through these numbers.");
+    L.push('My calculation: ' + location.href);
+    return 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(L.join('\n'));
   }
 
   function copyLink(calc) {
@@ -1151,35 +1180,58 @@ window.AVS = (function () {
     }
   }
 
+  /* ── short shareable links: #calc=lumpsum&lumpsum=amount:800000;years:15
+        only values that differ from the defaults are kept, rounded; values a linked
+        section takes from the calculator above (e.g. SWP corpus) are left out. ── */
+  function roundForLink(f, v) {
+    if (typeof v !== 'number') return v;
+    if (f && f.type === 'money') return Math.round(v);
+    return Math.round(v * 100) / 100;
+  }
   function saveHash(calc) {
     try {
-      const parts = [];
       const panel = calc.sections[0] && calc.sections[0].leftEl && calc.sections[0].leftEl.closest('.av-calc-panel');
-      if (panel && panel.dataset.id === 'mfre') parts.push('calc=mfre');   // MF vs RE only: keeps shared links on this calculator
-      calc.sections.forEach(s => { parts.push(s.cfg.id + '=' + encodeURIComponent(JSON.stringify(s.vals))); });
+      const parts = panel && panel.dataset.id ? ['calc=' + panel.dataset.id] : [];
+      calc.sections.forEach((s, i) => {
+        let derived = {};
+        if (s.cfg.deriveFromParent && i > 0 && calc.sections[i - 1].res) { try { derived = s.cfg.deriveFromParent(calc.sections[i - 1].res) || {}; } catch (e) { derived = {}; } }
+        const kv = [];
+        (s.cfg.fields || []).concat(s.cfg.adv || []).forEach(f => {
+          if (!f || !(f.k in s.vals)) return;
+          const v = roundForLink(f, s.vals[f.k]);
+          if (f.k in derived && typeof derived[f.k] === 'number' && Math.abs(derived[f.k] - s.vals[f.k]) < 1) return;
+          if (v === roundForLink(f, f.def)) return;
+          kv.push(f.k + ':' + encodeURIComponent(String(v)));
+        });
+        if (kv.length) parts.push(s.cfg.id + '=' + kv.join(';'));
+      });
       history.replaceState(null, '', '#' + parts.join('&'));
     } catch (e) { /* non-fatal */ }
   }
 
+  function parseShort(str) {
+    const o = {};
+    str.split(';').forEach(pair => {
+      const j = pair.indexOf(':'); if (j < 1) return;
+      const k = pair.slice(0, j), raw = decodeURIComponent(pair.slice(j + 1));
+      o[k] = raw === 'true' ? true : raw === 'false' ? false : (raw !== '' && !isNaN(raw) ? +raw : raw);
+    });
+    return o;
+  }
+
   function loadHash(calc) {
     if (!location.hash) return;
-    try {
-      const pending = {};
-      const mfreLink = /(?:^#|&)mfre=/.test(location.hash);
-      location.hash.slice(1).split('&').forEach(p => {
-        const i = p.indexOf('=');
-        if (i < 0) return;
-        if (mfreLink) {   // MF vs RE links carry "calc=mfre&mfre={…}" — read them part by part
-          const id = p.slice(0, i);
-          if (id === 'calc') return;
-          try { const val = JSON.parse(decodeURIComponent(p.slice(i + 1))); if (val && typeof val === 'object') pending[id] = val; } catch (e) { /* skip bad part */ }
-          return;
-        }
-        const id = p.slice(0, i), val = JSON.parse(decodeURIComponent(p.slice(i + 1)));
-        pending[id] = val;
-      });
-      calc.pending = pending;
-    } catch (e) { /* ignore malformed hash */ }
+    const pending = {};
+    location.hash.slice(1).split('&').forEach(p => {
+      const i = p.indexOf('='); if (i < 0) return;
+      const id = p.slice(0, i), raw = p.slice(i + 1);
+      if (id === 'calc') return;
+      try {
+        if (/^(%7B|\{)/i.test(raw)) { const val = JSON.parse(decodeURIComponent(raw)); if (val && typeof val === 'object') pending[id] = val; }   // older JSON links
+        else pending[id] = parseShort(raw);
+      } catch (e) { /* skip a bad part */ }
+    });
+    calc.pending = pending;
   }
 
   function syncSticky(calc) {
@@ -1720,7 +1772,8 @@ function renderResult(sec, r) {
   s.tbl.style.display = r.table ? '' : 'none';
   if (r.table) { s.table.innerHTML = '<thead><tr>' + r.table.cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' + r.table.rows.map(rw => '<tr>' + rw.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</tbody>'; }
   s.methodIn.innerHTML = r.method || '';
-  const wa = s.actions.querySelector('[data-act=wa]'); if (wa) wa.href = AVS.waLink(calc);
+  const wa = s.actions.querySelector('[data-act=wa]');
+  if (wa) { wa.href = AVS.waLink(calc); if (!wa._fresh) { wa._fresh = true; wa.addEventListener('click', () => { wa.href = AVS.waLink(calc); }); } }
 }
 
 
@@ -1758,8 +1811,7 @@ function switchStudioCalc(id) {
   if (!entry.mounted) {
     entry.mounted = mountCalc(entry.cfgsFactory(), panel);
   }
-  if (id === 'mfre') AVS.saveHash(entry.mounted);
-  else history.replaceState(null, '', '#calc=' + id + (location.hash.includes('&') ? location.hash.slice(location.hash.indexOf('&')) : ''));
+  AVS.saveHash(entry.mounted);
 }
 
 function buildStudioShell(container, defaultId) {
@@ -1791,7 +1843,12 @@ function buildStudioShell(container, defaultId) {
   if (location.hash.startsWith('#calc=')) {
     const m = location.hash.match(/calc=([a-z]+)/);
     if (m && CALC_REGISTRY[m[1]]) startId = m[1];
-  } else if (/(?:^#|&)mfre=/.test(location.hash) && CALC_REGISTRY.mfre) startId = 'mfre';   // older MF vs RE links
+  } else if (location.hash.length > 1) {   // older links: find the calculator that owns the first section id
+    const first = location.hash.slice(1).split('&')[0].split('=')[0];
+    for (const cid of Object.keys(CALC_REGISTRY)) {
+      try { if (CALC_REGISTRY[cid].cfgsFactory().some(c => c && c.id === first)) { startId = cid; break; } } catch (e) { /* ignore */ }
+    }
+  }
   switchStudioCalc(startId);
 }
 
