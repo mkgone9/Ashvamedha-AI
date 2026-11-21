@@ -131,6 +131,8 @@ def inject(a):
         link = (f'<a class="hubln" href="/guides/{hk}" style="display:inline-block;margin:0 8px 18px 0;font-size:13px;font-weight:700;color:#12915a;'
                 f'text-decoration:none;border:1px solid #b9e6cc;background:#ecfdf3;border-radius:999px;padding:6px 14px">📚 Part of: {esc(HUBS[hk]["h1"].split(":")[0])} guide →</a>')
         t = re.sub(r'(<div class="meta">.*?</div>)', lambda m: m.group(1) + link, t, count=1, flags=re.S)
+    if 'wa-intent.js' not in t and '</body>' in t:
+        i = t.rfind('</body>'); t = t[:i] + '<script defer src="/assets/wa-intent.js"></script>' + t[i:]
     if t != o: a['path'].write_text(t, encoding='utf-8')
 
 
@@ -170,7 +172,7 @@ def shell(title, desc, canon, body, lang='en', ld=None, extra_head=''):
             f'<div class="nh"><a href="/">Home</a><a href="/insurance">Insurance</a><a href="/blog"{" class=on" if canon.startswith("/blog") or canon.startswith("/guides") else ""}>Guides</a>'
             f'<a href="/te"{" class=on" if canon.startswith("/te") else ""}>తెలుగు</a><a href="/contact">Contact</a></div></nav>'
             f'{body}<footer>© {date.today().year} <a href="/">Ashvamedha Finance</a> · Banjara Hills, Hyderabad · <a href="{WA}">WhatsApp</a> · <a href="/blog">All guides</a> · <a href="/te">తెలుగు గైడ్స్</a></footer>'
-            '<script defer src="/growth.js"></script></body></html>')
+            '<script defer src="/growth.js"></script><script defer src="/assets/wa-intent.js"></script></body></html>')
 
 
 def card(a, cta='Read guide →'):
