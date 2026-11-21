@@ -23,9 +23,16 @@
   function withTiming(url, timing) {
     var base = 'https://wa.me/' + NUM, text = '';
     try {
-      if (url.indexOf('wa.link/') > -1) text = "Hi Manoj, I found Ashvamedha Finance online and would like free guidance.";
-      else { var u = new URL(url, location.href); base = u.origin + u.pathname; text = u.searchParams.get('text') || ''; }
+      if (url.indexOf('wa.link/') < 0) { var u = new URL(url, location.href); base = u.origin + u.pathname; text = u.searchParams.get('text') || ''; }
     } catch (e) { }
+    // generic greeting (short wa.link or the site-wide default) → say which article they were reading
+    if (!text || /^Hi Manoj, I found Ashvamedha Finance online/.test(text)) {
+      var h1 = document.querySelector('article h1, main h1, h1');
+      var title = (h1 && h1.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+      text = title && /^\/(blog|te|guides)\//.test(location.pathname)
+        ? 'Hi Manoj, I was reading "' + title + '" on your website and would like free guidance.\n' + location.href.split('#')[0].replace(/\.html$/, '')
+        : 'Hi Manoj, I found Ashvamedha Finance online and would like free guidance.';
+    }
     if (!text) text = 'Hi Manoj, I would like free guidance.';
     if (text.indexOf('Planning to invest:') < 0) text += '\n\n⏱️ Planning to invest: ' + timing;
     return base + '?text=' + encodeURIComponent(text);
@@ -63,7 +70,7 @@
     setTimeout(function () { box.querySelector('.x').focus({ preventScroll: true }); }, 30);
   }
 
-  function go(url, target, open) {
+  function go(url, open) {
     var t = stored();
     if (t) return open(withTiming(url, t));
     ask(function (v) { open(withTiming(url, v)); });
@@ -71,9 +78,19 @@
 
   /* 1. window.open('https://wa.me/…') used by forms and calculators */
   var nativeOpen = window.open;
-  window.open = function (url, target, features) {
-    if (isWA(url)) { go(url, target, function (u) { nativeOpen.call(window, u, target || '_blank', features); }); return null; }
-    return nativeOpen.apply(window, arguments);
+  function openWA(u) {
+    var w = null;
+    try { w = nativeOpen.call(window, u, '_blank'); } catch (e) { w = null; }
+    if (w) { try { w.opener = null; } catch (e) { } }
+    else location.href = u;   // pop-ups blocked (Instagram / Facebook in-app browsers): open WhatsApp in this tab
+    return w;
+  }
+  window.open = function (url) {
+    if (!isWA(url)) return nativeOpen.apply(window, arguments);
+    var t = stored();
+    if (t) return openWA(withTiming(url, t));           // already answered: open straight away
+    ask(function (v) { openWA(withTiming(url, v)); });  // otherwise ask first
+    return null;
   };
 
   /* 2. plain WhatsApp links. Runs last (bubble phase on window) so each page's own click
@@ -84,9 +101,6 @@
     if (!a || !isWA(a.href) || a.getAttribute('aria-disabled') === 'true') return;
     e.preventDefault();
     var newTab = (a.getAttribute('target') || '') === '_blank';
-    go(a.href, newTab ? '_blank' : '_self', function (u) {
-      if (newTab) { var w = nativeOpen.call(window, u, '_blank'); if (!w) location.href = u; }
-      else location.href = u;
-    });
+    go(a.href, function (u) { if (newTab) openWA(u); else location.href = u; });
   }, false);
 })();

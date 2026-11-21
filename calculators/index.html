@@ -669,7 +669,7 @@ span[style*="#c9a84c"]{color:var(--blue)!important}
 .av-calc tr.tot td{border-top:1px solid var(--blue);color:var(--blue)}
 .av-vs>div{background:#f8fafc;border:1px solid var(--line);color:#475569}
 .av-vs i{color:var(--blue)}
-.av-modal{background:rgba(15,23,42,.55)}
+.av-modal{background:rgba(15,23,42,.55)}.av-modal{z-index:10000}#av-lead-submit,#av-lead-submit *{color:#fff!important;-webkit-text-fill-color:#fff}
 .av-mcard{background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px rgba(15,23,42,.3)}
 .av-x{background:#f1f5f9;color:var(--ink)}
 .av-mcard p.s{color:#475569}
@@ -1276,6 +1276,10 @@ window.AVS = (function () {
           <div class="av-lab"><label for="av-lead-phone">Mobile Number</label></div>
           <input type="tel" id="av-lead-phone" class="av-txt" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" maxlength="10">
         </div>
+        <div class="av-field">
+          <div class="av-lab"><label for="av-lead-when">When are you planning to invest?</label></div>
+          <select id="av-lead-when" class="av-txt"><option value="">Choose one</option><option>Immediately</option><option>Within a month</option><option>Within 3 months</option><option>Just checking</option></select>
+        </div>
         <div id="av-lead-err" style="display:none;color:#e08080;font-size:12px;margin:-8px 0 14px;"></div>
         <button type="button" class="av-btn pri" id="av-lead-submit" style="width:100%;justify-content:center;">Generate My PDF Report →</button>
         <p style="font-size:10.5px;color:rgba(255,255,255,.4);margin:14px 0 0;text-align:center;">We'll only use this to prepare your report and, if you'd like, follow up about your plan.</p>
@@ -1304,9 +1308,15 @@ window.AVS = (function () {
     const phone = leadPhoneInput.value.trim();
     if (name.length < 2) { showLeadErr('Please enter your name.'); return; }
     if (!/^[6-9]\d{9}$/.test(phone)) { showLeadErr('Please enter a valid 10-digit Indian mobile number.'); return; }
+    const when = leadModal.querySelector('#av-lead-when').value;
+    if (!when) { showLeadErr('Please choose when you are planning to invest.'); return; }
+    try { sessionStorage.setItem('av_invest_timing', when); } catch (e) { /* ignore */ }
+    try { window.gtag && gtag('event', 'invest_timing', { timing: when, page: location.pathname }); } catch (e) { /* ignore */ }
     closeLead();
-    generatePDF(leadCalc, name, phone);
+    // WhatsApp first (the lead), then the report. If the browser allows only one new tab,
+    // the report prints from this page instead, so the visitor always gets both.
     notifyManoj(leadCalc, name, phone);
+    generatePDF(leadCalc, name, phone);
     try {
       const key = 'av_leads';
       const existing = JSON.parse(localStorage.getItem(key) || '[]');
@@ -1368,8 +1378,15 @@ window.AVS = (function () {
 
   /* ── PDF via print — build a clean printable document, then trigger print ── */
   function generatePDF(calc, name, phone) {
-    const win = window.open('', '_blank');
-    if (!win) { toast('Please allow pop-ups to download your PDF'); return; }
+    let win = window.open('', '_blank');
+    if (!win) {   // pop-up blocked (one tab already used for WhatsApp, or an in-app browser): print from a hidden frame here
+      const fr = document.createElement('iframe');
+      fr.setAttribute('aria-hidden', 'true');
+      fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+      document.body.appendChild(fr);
+      win = fr.contentWindow;
+      setTimeout(() => fr.remove(), 120000);
+    }
     const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
     let sectionsHTML = '';
     calc.sections.forEach(sec => {

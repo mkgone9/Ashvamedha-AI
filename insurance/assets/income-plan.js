@@ -78,6 +78,10 @@ $('age').oninput=e=>setAge(+e.target.value);
 
 /* consultation sheet → WhatsApp */
 const W=$('sheetWrap');
+/* "When are you planning to invest?" — asked inside this form so visitors answer once */
+(function(){const f=$('form');if(!f||$('when'))return;const d=document.createElement('div');d.className='fld';d.id='fWhen';
+d.innerHTML='<label for="when">When are you planning to invest?</label><select id="when" required><option value="">Choose one</option><option>Immediately</option><option>Within a month</option><option>Within 3 months</option><option>Just checking</option></select><div class="e">Please choose one</div>';
+f.insertBefore(d,f.querySelector('button[type=submit]'));$('when').onchange=()=>$('fWhen').classList.remove('err');})();
 function open(){
   const m=model(S.age,S.amt),w={self:'me',spouse:'my spouse',child:'my child',parent:'my parent'}[S.who];
   $('sum').innerHTML=`For ${w} (age ${S.age}) · <b>${sh(S.amt)}/year</b> → <b>${inr(m.income)}/year</b> for ${P.incomeYears} years`;
@@ -90,12 +94,15 @@ $('name').oninput=()=>$('fName').classList.remove('err');
 $('form').onsubmit=e=>{
   e.preventDefault();const n=$('name').value.trim();
   if(!n){$('fName').classList.add('err');$('name').focus();return;}
+  const when=$('when')?$('when').value:'';
+  if($('when')&&!when){$('fWhen').classList.add('err');$('when').focus();return;}
+  if(when){try{sessionStorage.setItem('av_invest_timing',when)}catch(x){}try{window.gtag&&gtag('event','invest_timing',{timing:when,page:location.pathname})}catch(x){}}
   const m=model(S.age,S.amt),who={self:'Myself',spouse:'Spouse',child:'Child',parent:'Parent'}[S.who];
   const t=[`Hi Manoj 👋 I checked the *${P.name}* on your website.`,'',
     `Name: ${n}`,`City: ${$('city').value.trim()||'-'}`,`I am: ${$('occ').value}`,`Yearly income: ${$('inc').value}`,'',
     `Plan for: ${who} (age ${S.age})`,`Invest: ${inr(S.amt)} per year for ${P.payYears} years`,`Income shown: ${inr(m.income)} per year for ${P.incomeYears} years`,'',
     `Please explain the plan and share my exact quote. [${P.id}]`].join('\n');
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank','noopener');
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');
 };
 render();
 })();
