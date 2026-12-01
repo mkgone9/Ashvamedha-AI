@@ -192,6 +192,7 @@ ul.pl{margin:6px 0 0 18px;font-size:13.5px;line-height:1.7;color:#334155}
     <div class="fld" id="fRes"><label for="res">You live in</label><select id="res"><option value="">Choose one</option><option value="India">India</option><option value="NRI">Outside India (NRI)</option></select><div class="e">Please choose one</div></div>
     <div class="fld" id="fCity" hidden><label for="city">City</label><input id="city" autocomplete="address-level2" placeholder="e.g. Hyderabad"><div class="e">Please enter your city</div></div>
     <div class="fld" id="fCountry" hidden><label for="country">Country</label><input id="country" autocomplete="country-name" placeholder="e.g. USA, UAE, UK"><div class="e">Please enter your country</div></div>
+    <div class="fld" id="fInc"><label for="yinc">Yearly income</label><select id="yinc"><option value="">Choose one</option><option>Below ₹10 L</option><option>₹10 – 25 L</option><option>₹25 – 50 L</option><option>Above ₹50 L</option></select><div class="e">Please choose one</div></div>
     <div class="fld" id="fWhen"><label for="when">When are you planning to invest?</label><select id="when"><option value="">Choose one</option><option>Immediately</option><option>Within a month</option><option>Within 3 months</option><option>Just checking</option></select><div class="e">Please choose one</div></div>
     <button class="btn btn-wa" type="submit">Send on WhatsApp</button>
     <p class="priv">Sent only to Manoj. No spam calls.</p>
@@ -277,7 +278,7 @@ ul.pl{margin:6px 0 0 18px;font-size:13.5px;line-height:1.7;color:#334155}
 
   function message(d) {
     var r = last, L = ['Hi Manoj, I tried the guaranteed income + mutual fund retirement calculator on your website.', '',
-      'Name: ' + d.name, (d.res === 'NRI' ? 'NRI, living in: ' + d.place : 'City: ' + d.place), '', '*My numbers*'];
+      'Name: ' + d.name, (d.res === 'NRI' ? 'NRI, living in: ' + d.place : 'City: ' + d.place), 'Yearly income: ' + d.inc, '', '*My numbers*'];
     if (r.gi) L.push('• Guaranteed plan: ' + sh(r.gi) + ' a year for 12 years → ' + sh(r.gi * GI_RATIO) + ' a year for 30 years');
     if (r.inv) {
       var parts = [];
@@ -317,14 +318,16 @@ ul.pl{margin:6px 0 0 18px;font-size:13.5px;line-height:1.7;color:#334155}
   };
   [['name', 'fName'], ['city', 'fCity'], ['country', 'fCountry']].forEach(function (x) { $(x[0]).oninput = function () { $(x[1]).classList.remove('err'); }; });
   $('when').onchange = function () { $('fWhen').classList.remove('err'); };
+  $('yinc').onchange = function () { $('fInc').classList.remove('err'); };
   $('form').onsubmit = function (e) {
     e.preventDefault();
-    var d = { name: $('name').value.trim(), res: $('res').value, when: $('when').value };
+    var d = { name: $('name').value.trim(), res: $('res').value, inc: $('yinc').value, when: $('when').value };
     d.place = (d.res === 'NRI' ? $('country') : $('city')).value.trim();
     var miss = null;
     if (!d.name) miss = ['fName', 'name'];
     else if (!d.res) miss = ['fRes', 'res'];
     else if (!d.place) miss = d.res === 'NRI' ? ['fCountry', 'country'] : ['fCity', 'city'];
+    else if (!d.inc) miss = ['fInc', 'yinc'];
     else if (!d.when) miss = ['fWhen', 'when'];
     if (miss) { $(miss[0]).classList.add('err'); $(miss[1]).focus(); return; }
     try { sessionStorage.setItem('av_invest_timing', d.when); } catch (x) { }
