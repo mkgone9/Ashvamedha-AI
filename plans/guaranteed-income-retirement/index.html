@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Retire at 45 with ₹2 Lakh a Month — Guaranteed Income + Mutual Fund Calculator | Ashvamedha Finance</title>
-<meta name="description" content="Plan retirement income in two parts: a guaranteed income plan that pays whatever the market does, and mutual funds with a monthly SWP for growth. Calculate with your own numbers.">
+<meta name="description" content="Retirement income in two parts: a guaranteed income plan (pay 10 years, get income for 30 years) and mutual funds with a monthly withdrawal. See your monthly income in a few taps.">
 <link rel="canonical" href="https://www.ashvamedhaai.com/plans/guaranteed-income-retirement">
 <meta property="og:title" content="Retire at 45 with ₹2 Lakh a Month — Calculator">
 <meta property="og:description" content="Guaranteed income plan + mutual fund SWP: calculate your own retirement income. Illustrative, not advice.">
@@ -84,6 +84,25 @@ ul.pl{margin:6px 0 0 18px;font-size:13.5px;line-height:1.7;color:#334155}
 .phase .n{font-size:15px}
 .phase small b{font-size:inherit;color:var(--ink)}
 .phase small{line-height:1.55;margin-top:2px}
+
+.opts.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts .opt{font-size:13px;padding:10px 2px}
+.part{border-radius:14px;padding:14px 12px;margin-top:16px}
+.part.b{background:var(--blue-bg)}.part.g{background:var(--green-bg)}
+.part-h{font-weight:800;font-size:15px;margin-bottom:4px}
+.part.b .part-h{color:var(--blue)}.part.g .part-h{color:var(--green)}
+.part-s{font-size:12.5px;color:var(--sub);margin-bottom:10px;line-height:1.45}
+.part .q{font-size:14px;margin:12px 0 8px}
+.part .opt{background:#fff}
+.out-line{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:9px 0;border-top:1px solid var(--line)}
+.out-line span{color:var(--sub)}.out-line b{text-align:right}
+.out-line:first-of-type{margin-top:14px}
+.when-e{color:#b42318;font-size:12.5px;font-weight:600;margin-top:6px;display:none}
+.when-e.on{display:block}
+.cta .q{color:#fff}
+.cta .opt{color:var(--ink)}
+.pill small{display:block;font-size:11.5px;font-weight:600;opacity:.8;margin-top:1px}
 </style>
 </head>
 <body>
@@ -92,209 +111,163 @@ ul.pl{margin:6px 0 0 18px;font-size:13.5px;line-height:1.7;color:#334155}
   <a class="top-call" href="tel:8790109022">📞 Call</a>
 </div></header>
 
-<section class="band"><div class="wrap">
-  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>Retirement calculator</span></nav>
-  <div class="eyebrow">Calculator · Guaranteed income + mutual funds</div>
-  <h1>Retire at 45 with<br><span>₹2 Lakh a Month</span></h1>
-  <p>One part guaranteed income that doesn't stop when markets fall, one part mutual funds for growth. Start with the video example, then change any number.</p>
-</div></section>
-
 <main class="wrap">
-  <div class="sec-t">Your numbers</div>
-  <section class="card">
-    <form class="form" id="frm" onsubmit="return false" novalidate>
-      <div class="f"><label for="age">Age today</label><div class="inp"><input id="age" inputmode="numeric"><span>yrs</span></div></div>
-      <div class="f"><label for="pay">Years you invest</label><div class="inp"><input id="pay" inputmode="numeric"><span>yrs</span></div><small id="pay-w"></small></div>
-      <div class="f full"><label for="yrs">Years of income after that</label><div class="inp"><input id="yrs" inputmode="numeric"><span>yrs</span></div></div>
-    </form>
-
-    <div class="grp g-b"><div class="grp-h">🛡️ Part 1 · Guaranteed income plan</div>
-      <div class="form">
-        <div class="f full"><label for="prem">Yearly premium</label><div class="inp"><span>₹</span><input id="prem" inputmode="numeric" autocomplete="off"></div><small id="prem-w"></small></div>
-        <div class="f full"><label for="gi">Guaranteed income per year</label><div class="inp"><span>₹</span><input id="gi" inputmode="numeric" autocomplete="off"></div><small id="gi-w"></small></div>
-        <div class="f full"><label class="chk"><input type="checkbox" id="rop"> All premiums paid are returned at the end</label></div>
-      </div>
-    </div>
-
-    <div class="grp g-g"><div class="grp-h">📈 Part 2 · Mutual funds</div>
-      <div class="form">
-        <div class="f full"><label for="mfa">Yearly investment</label><div class="inp"><span>₹</span><input id="mfa" inputmode="numeric" autocomplete="off"></div><small id="mfa-w"></small></div>
-        <div class="f"><label for="mfr">Return · investing</label><div class="inp"><input id="mfr" inputmode="decimal"><span>%</span></div></div>
-        <div class="f"><label for="swr">Return · withdrawing</label><div class="inp"><input id="swr" inputmode="decimal"><span>%</span></div></div>
-        <div class="f"><label for="swp">Monthly SWP</label><div class="inp"><span>₹</span><input id="swp" inputmode="numeric" autocomplete="off"></div><small id="swp-w"></small></div>
-        <div class="f"><label for="stp">Yearly SWP raise</label><div class="inp"><input id="stp" inputmode="decimal"><span>%</span></div></div>
-      </div>
-    </div>
-    <div class="err" id="err" hidden></div>
-    <button type="button" class="reset" id="reset">↺ Reset to the video example</button>
-  </section>
-
-  <div id="out">
-  <div class="sec-t">Result at a glance</div>
-  <section class="card">
-    <div class="big3">
-      <div class="c-b"><small id="l-m">Monthly income</small><b id="g-m">—</b></div>
-      <div class="c-g"><small>You invest in total</small><b id="g-inv">—</b></div>
-      <div class="c-y"><small id="l-left">Left at the end</small><b id="g-left">—</b></div>
-    </div>
-    <div class="verdict" id="v0"></div>
-    <svg class="chart" id="chart" viewBox="0 0 600 300" role="img" aria-label="Monthly income by age"></svg>
-    <p class="note" style="margin-top:6px"><span class="dot" style="background:#1f6feb"></span>Guaranteed income &nbsp; <span class="dot" style="background:#16a34a"></span>Mutual fund SWP — monthly income at each age.</p>
-  </section>
-
-  <section class="card">
-    <div class="phase"><div class="n" style="background:var(--blue)">🛡️</div><div><b>Guaranteed income plan</b><small id="s1"></small></div></div>
-    <div class="phase" style="margin:14px 0 0"><div class="n" style="background:var(--green)">📈</div><div><b>Mutual funds</b><small id="s2"></small></div></div>
-  </section>
-
-  <div class="sec-t">Why two parts?</div>
-  <section class="card">
-    <p class="note" id="why"></p>
-  </section>
-
-  <div class="sec-t">In today's money</div>
-  <section class="card">
-    <p class="note" id="real"></p>
-  </section>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>Retirement calculator</span></nav>
+  <div class="hero">
+    <span class="tag">Retirement Calculator</span>
+    <h1>Guaranteed income<br><span>+ mutual funds</span></h1>
+    <p>See your monthly retirement income, in a few taps.</p>
   </div>
 
-  <section class="card">
-    <ul class="pl">
-      <li>Mutual fund returns are <b>assumptions, not guarantees</b>. Guaranteed income is as per the insurer's plan terms — check your own quote.</li>
-      <li>Figures are <b>before tax</b>. With premiums above ₹5 lakh a year, the plan's payouts are taxable.</li>
-      <li><b>Mutual fund investments are subject to market risks</b>; read all scheme-related documents carefully. Insurance is the subject matter of solicitation.</li>
-      <li>For education only, not investment advice.</li>
-    </ul>
+  <section class="card" aria-label="Your details">
+    <div class="q"><i>1</i>Your age</div>
+    <div class="age">
+      <button class="step-btn" id="minus" type="button" aria-label="Decrease age">−</button>
+      <div class="age-mid"><b id="ageOut">33</b><span>years</span></div>
+      <button class="step-btn" id="plus" type="button" aria-label="Increase age">+</button>
+    </div>
+    <input type="range" id="age" min="18" max="60" value="33" aria-label="Age">
+
+    <div class="part b">
+      <div class="part-h">🛡️ Part 1 · Guaranteed income plan</div>
+      <div class="part-s">Pay for 10 years, wait 2 years, get income every year for 30 years, plus all premiums back at the end.</div>
+      <div class="q"><i>2</i>How much every year?</div>
+      <div class="opts five" role="group" aria-label="Yearly premium">
+        <button class="opt" type="button" data-gi="100000">₹1 L</button>
+        <button class="opt" type="button" data-gi="200000">₹2 L</button>
+        <button class="opt" type="button" data-gi="300000">₹3 L</button>
+        <button class="opt" type="button" data-gi="500000">₹5 L</button>
+        <button class="opt" type="button" data-gi="1000000">₹10 L</button>
+      </div>
+    </div>
+
+    <div class="part g">
+      <div class="part-h">📈 Part 2 · Mutual funds</div>
+      <div class="part-s">Invest every year for 12 years. Then take a fixed amount every month for 30 years.</div>
+      <div class="q"><i>3</i>How much every year?</div>
+      <div class="opts five" role="group" aria-label="Yearly mutual fund investment">
+        <button class="opt" type="button" data-mf="100000">₹1 L</button>
+        <button class="opt" type="button" data-mf="200000">₹2 L</button>
+        <button class="opt" type="button" data-mf="300000">₹3 L</button>
+        <button class="opt" type="button" data-mf="500000">₹5 L</button>
+        <button class="opt" type="button" data-mf="1000000">₹10 L</button>
+      </div>
+      <div class="q"><i>4</i>How much every month after that?</div>
+      <div class="opts four" role="group" aria-label="Monthly withdrawal">
+        <button class="opt" type="button" data-swp="25000">₹25 K</button>
+        <button class="opt" type="button" data-swp="50000">₹50 K</button>
+        <button class="opt" type="button" data-swp="100000">₹1 L</button>
+        <button class="opt" type="button" data-swp="200000">₹2 L</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card res" aria-live="polite">
+    <div class="res-line"><span class="k">Your monthly income in retirement</span></div>
+    <div class="big" id="total">—</div>
+    <div class="res-sub" id="sub"></div>
+    <div class="gg">
+      <div class="pill give">🛡️ Guaranteed<b id="pGi">—</b><small id="pGiA"></small></div>
+      <div class="pill get">📈 Mutual funds<b id="pMf">—</b><small id="pMfA"></small></div>
+    </div>
+    <div class="out-line"><span>You invest</span><b id="oInv">—</b></div>
+    <div class="out-line"><span id="oBackK">Premiums back at the end</span><b id="oBack">—</b></div>
+    <div class="out-line"><span id="oLeftK">Left in mutual funds</span><b id="oLeft">—</b></div>
   </section>
 
   <section class="card cta">
-    <h2>Want this for your own numbers? 🤝</h2>
+    <h2>Want this plan for you? 🤝</h2>
     <p>Send your numbers to Manoj on WhatsApp. Free 15-minute call, in Telugu or English.</p>
-    <a class="btn btn-wa" id="wa" href="https://wa.me/918790109022?text=Hi%20Manoj%2C%20I%20tried%20the%20retirement%20calculator%20on%20your%20website." target="_blank" rel="noopener">Send my numbers to Manoj</a>
+    <div class="q" style="margin-top:14px">When are you planning to invest?</div>
+    <div class="opts" role="group" aria-label="When are you planning to invest" style="grid-template-columns:repeat(2,1fr)">
+      <button class="opt" type="button" data-when="Immediately"><span class="e">🚀</span>Immediately</button>
+      <button class="opt" type="button" data-when="Within a month"><span class="e">📅</span>Within a month</button>
+      <button class="opt" type="button" data-when="Within 3 months"><span class="e">🗓️</span>Within 3 months</button>
+      <button class="opt" type="button" data-when="Just checking"><span class="e">👀</span>Just checking</button>
+    </div>
+    <div class="when-e" id="whenE">Please choose one</div>
+    <a class="btn btn-wa" id="wa" href="https://wa.me/918790109022" target="_blank" rel="noopener">Send my numbers to Manoj</a>
   </section>
 
-  <p class="fine">Illustrative calculator. Mutual fund money invested at the start of each year; withdrawals taken at the end of each month; guaranteed income paid yearly from the year after the last premium; inflation taken at 6% a year. Actual insurance plan benefits depend on the insurer, age and plan chosen. Consult a SEBI-registered investment adviser for advice on your situation.</p>
+  <p class="fine"><b>Disclaimer:</b> Guaranteed income figures are an illustration based on the insurer's published benefit illustrations, not a quotation; final figures come from the insurer's official quote for your exact age. If your total yearly premium across such policies is above ₹5 L, the income and maturity are taxable. Insurance is the subject matter of solicitation. Mutual fund figures assume 14% a year while investing and 12% a year during withdrawals, with the monthly amount rising 5% every year; these returns are not guaranteed. Mutual fund investments are subject to market risks, read all scheme-related documents carefully. For education only, not investment advice.</p>
 </main>
 
 <script>
 (function () {
-  var L = 1e5, CR = 1e7, INFL = 0.06;
-  var DEF = { age: 33, pay: 12, yrs: 30, prem: 1e6, gi: 1.25e6, rop: true, mfa: 1e6, mfr: 14, swr: 12, swp: 1e5, stp: 5 };
-  var LIM = { age: [18, 70], pay: [1, 40], yrs: [1, 50], prem: [0, 1e9], gi: [0, 1e9], mfa: [0, 1e9], mfr: [0, 30], swr: [0, 30], swp: [0, 1e8], stp: [0, 20] };
-  var MONEY = ['prem', 'gi', 'mfa', 'swp'], giTouched = false;
+  // Guaranteed income: same plan and numbers as /insurance/guaranteed-income/10-pay-30-year-income
+  var PLAN = { payYears: 10, waitYears: 2, incomeYears: 30, ropMultiple: 10, refAge: 40,
+    points: [[100000, 109.59], [250000, 111.26], [500000, 112.09], [1000000, 111.34]], ageStep: 0.3, ageClamp: [18, 60] };
+  // Mutual funds: as in the video
+  var MF = { years: 12, ret: 14, swpRet: 12, raise: 5, swpYears: 30 };
+  var S = { age: 33, gi: 1000000, mf: 1000000, swp: 100000, when: '' };
   var $ = function (id) { return document.getElementById(id); };
-  function fmt(n) {
-    var a = Math.abs(n), s = n < 0 ? '−' : '';
-    if (a >= CR) return s + '₹' + (a / CR).toFixed(2) + ' Cr';
-    if (a >= L) return s + '₹' + (a / L).toFixed(a >= 10 * L ? 1 : 2) + ' L';
-    return s + '₹' + Math.round(a).toLocaleString('en-IN');
-  }
-  var inr = function (n) { return Math.round(n).toLocaleString('en-IN'); };
-  var num = function (id) { var v = parseFloat(String($(id).value).replace(/[^0-9.]/g, '')); return isNaN(v) ? null : v; };
-  var pc = function (x) { return (Math.round(x * 10) / 10) + '%'; };
 
-  function read() {
-    var p = { rop: $('rop').checked }, bad = [];
-    Object.keys(LIM).forEach(function (k) {
-      var v = num(k), ok = v != null && v >= LIM[k][0] && v <= LIM[k][1];
-      $(k).closest('.f').classList.toggle('bad', !ok); if (!ok) bad.push(k); p[k] = v;
-    });
-    ['age', 'pay', 'yrs'].forEach(function (k) { if (p[k] != null) p[k] = Math.round(p[k]); });
-    return { p: p, bad: bad };
-  }
-
-  // Mutual funds: invested at the start of each year; SWP at the end of each month, return compounded monthly.
-  function calc(p) {
-    var fund = 0;
-    for (var y = 0; y < p.pay; y++) fund = (fund + p.mfa) * (1 + p.mfr / 100);
-    var c = fund, m = Math.pow(1 + p.swr / 100, 1 / 12) - 1, total = 0, outAge = null, rows = [];
-    var start = p.age + p.pay;
-    for (var y2 = 0; y2 < p.yrs; y2++) {
-      var w = p.swp * Math.pow(1 + p.stp / 100, y2), paid = 0;
-      for (var k = 0; k < 12; k++) {
-        c = c * (1 + m); var t = Math.min(w, Math.max(c, 0)); c -= t; paid += t;
-        if (c <= 0.5 && outAge == null && p.swp > 0) outAge = start + y2 + 1;
-      }
-      total += paid; rows.push({ age: start + y2, swpM: paid / 12, giM: p.gi / 12 });
+  function rateFor(amt) {
+    var pts = PLAN.points, x = Math.log(amt);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i][0], ra = pts[i][1], b = pts[i + 1][0], rb = pts[i + 1][1];
+      if (amt <= b || i === pts.length - 2) { var t = Math.min(1, Math.max(0, (x - Math.log(a)) / (Math.log(b) - Math.log(a)))); return amt < a ? ra : ra + (rb - ra) * t; }
     }
-    var giTotal = p.gi * p.yrs, premTotal = p.prem * p.pay, back = p.rop ? premTotal : 0;
-    return { fund: fund, total: total, left: Math.max(c, 0), outAge: outAge, rows: rows, start: start, end: start + p.yrs,
-      giTotal: giTotal, premTotal: premTotal, back: back, mfTotal: p.mfa * p.pay, m0: p.gi / 12 + p.swp };
   }
-
-  function axis(v) { return v >= CR ? '₹' + (+(v / CR).toFixed(1)) + 'Cr' : v >= L ? '₹' + (+(v / L).toFixed(1)) + 'L' : '₹' + Math.round(v / 1000) + 'k'; }
-  function chart(p, r) {
-    var rows = r.rows, maxV = Math.max.apply(null, rows.map(function (x) { return x.giM + x.swpM; })) || 1;
-    var mag = Math.pow(10, Math.floor(Math.log10(maxV)) - 1), stepV = [1, 2, 2.5, 5, 10, 20, 25, 50, 100].map(function (k) { return k * mag; }).find(function (s) { return maxV / s <= 5; });
-    var top = Math.ceil(maxV / stepV) * stepV, W = 600, H = 300, l = 70, rp = 10, t = 14, b = 36, n = rows.length;
-    var bw = (W - l - rp) / n, Y = function (v) { return t + (1 - v / top) * (H - t - b); }, svg = '';
-    for (var v = 0; v <= top + 1; v += stepV) svg += '<line x1="' + l + '" x2="' + (W - rp) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e6e9ef"/><text x="' + (l - 6) + '" y="' + (Y(v) + 5) + '" font-size="16" text-anchor="end" fill="#5b6676">' + (v ? axis(v) : '₹0') + '</text>';
-    var tick = n > 35 ? 10 : n > 15 ? 5 : n > 6 ? 2 : 1;
-    rows.forEach(function (x, i) {
-      var x0 = l + i * bw + bw * 0.12, w = bw * 0.76;
-      if (x.giM > 0) svg += '<rect x="' + x0.toFixed(1) + '" y="' + Y(x.giM).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (Y(0) - Y(x.giM)).toFixed(1) + '" fill="#1f6feb"/>';
-      if (x.swpM > 0) svg += '<rect x="' + x0.toFixed(1) + '" y="' + Y(x.giM + x.swpM).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (Y(x.giM) - Y(x.giM + x.swpM)).toFixed(1) + '" fill="#16a34a"/>';
-      if ((x.age - rows[0].age) % tick === 0) svg += '<text x="' + (x0 + w / 2).toFixed(1) + '" y="' + (H - 10) + '" font-size="16" text-anchor="middle" fill="#5b6676">' + x.age + '</text>';
-    });
-    $('chart').innerHTML = svg;
+  function giIncome(age, amt) {
+    var e = Math.min(Math.max(age, PLAN.ageClamp[0]), PLAN.ageClamp[1]);
+    return Math.round(amt * (rateFor(amt) + (PLAN.refAge - e) * PLAN.ageStep) / 100 / 10) * 10;
   }
+  function mf(amt, swp) {
+    var f = 0; for (var y = 0; y < MF.years; y++) f = (f + amt) * (1 + MF.ret / 100);
+    var c = f, m = Math.pow(1 + MF.swpRet / 100, 1 / 12) - 1, out = null;
+    for (var y2 = 0; y2 < MF.swpYears; y2++) {
+      var w = swp * Math.pow(1 + MF.raise / 100, y2);
+      for (var k = 0; k < 12; k++) { c = c * (1 + m); c -= Math.min(w, Math.max(c, 0)); if (c <= 0.5 && out == null) out = y2 + 1; }
+    }
+    return { fund: f, left: Math.max(c, 0), outYear: out };
+  }
+  var inr = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+  var sh = function (n) { return n >= 1e7 ? '₹' + (n / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' Cr' : n >= 1e5 ? '₹' + (n / 1e5).toFixed(2).replace(/\.?0+$/, '') + ' L' : inr(n); };
 
   function render() {
-    var R = read(), p = R.p;
-    $('pay-w').textContent = p.age != null && p.pay != null ? 'Income from age ' + (p.age + p.pay) : '';
-    MONEY.forEach(function (k) { $(k + '-w').textContent = p[k] ? '= ' + fmt(p[k]) + (k === 'swp' ? ' a month' : ' a year') : ''; });
-    if (p.gi != null && p.prem) $('gi-w').textContent = '= ' + fmt(p.gi) + ' a year (' + fmt(p.gi / 12) + ' a month) · from the insurer\'s quote';
-    if (!R.bad.length && !p.prem && !p.mfa) { R.bad.push('prem'); }
-    if (R.bad.length) { $('err').hidden = false; $('err').textContent = 'Please check the highlighted boxes.'; $('out').style.opacity = .35; return; }
-    $('err').hidden = true; $('out').style.opacity = 1;
-    var r = calc(p);
-
-    $('l-m').textContent = 'Monthly income at ' + r.start; $('g-m').textContent = fmt(r.m0);
-    $('g-inv').textContent = fmt(r.premTotal + r.mfTotal);
-    $('l-left').textContent = r.outAge ? 'Funds run out at' : 'Fund left at ' + r.end; $('g-left').textContent = r.outAge ? 'age ' + r.outAge : fmt(r.left);
-    $('v0').className = 'verdict ' + (r.outAge ? 'bad' : 'ok');
-    $('v0').innerHTML = r.outAge
-      ? 'The mutual fund withdrawals <b>run out at age ' + r.outAge + '</b>. After that only the guaranteed ' + fmt(p.gi / 12) + ' a month continues. Try a smaller SWP or a larger investment.'
-      : 'From age ' + r.start + ', about <b>' + fmt(r.m0) + ' a month</b> (' + fmt(p.gi / 12) + ' guaranteed + ' + fmt(p.swp) + ' SWP) for ' + p.yrs + ' years, and <b>' + fmt(r.left) + '</b> still in mutual funds at age ' + r.end + '.';
-    chart(p, r);
-
-    $('s1').innerHTML = 'Pay ' + fmt(p.prem) + ' a year for ' + p.pay + ' years = <b>' + fmt(r.premTotal) + '</b>. Get ' + fmt(p.gi) + ' a year (' + fmt(p.gi / 12) + ' a month) for ' + p.yrs + ' years = <b>' + fmt(r.giTotal) + '</b>' + (p.rop ? ', plus <b>' + fmt(r.back) + '</b> back at the end.' : '.') + ' Doesn\'t change if markets fall.';
-    $('s2').innerHTML = 'Invest ' + fmt(p.mfa) + ' a year for ' + p.pay + ' years = ' + fmt(r.mfTotal) + ', growing to <b>' + fmt(r.fund) + '</b> at age ' + r.start + ' (at ' + pc(p.mfr) + '). Withdraw ' + fmt(p.swp) + ' a month' + (p.stp ? ', rising ' + pc(p.stp) + ' a year' : '') + ': <b>' + fmt(r.total) + '</b> over ' + p.yrs + ' years' + (r.outAge ? ', until it runs out at age ' + r.outAge + '.' : ', with <b>' + fmt(r.left) + '</b> left at age ' + r.end + ' (at ' + pc(p.swr) + ').');
-
-    $('why').innerHTML = 'The guaranteed part pays <b>' + fmt(p.gi / 12) + ' a month</b> whatever the market does, so a market fall doesn\'t touch your monthly expenses. That lets the mutual fund part stay invested for growth instead of being sold in a panic.';
-
-    var y1 = r.start - p.age, y2 = r.end - p.age;
-    $('real').innerHTML = 'At 6% inflation, <b>' + fmt(r.m0) + ' a month at age ' + r.start + '</b> buys about what <b>' + fmt(r.m0 / Math.pow(1 + INFL, y1)) + '</b> buys today. The guaranteed ' + fmt(p.gi / 12) + ' a month stays the same, so by age ' + r.end + ' it buys about what <b>' + fmt(p.gi / 12 / Math.pow(1 + INFL, y2)) + '</b> buys today — the SWP is what keeps up with rising costs.';
+    var a = S.age, gi = giIncome(a, S.gi), giM = gi / 12, r = mf(S.mf, S.swp), start = a + MF.years, end = start + MF.swpYears;
+    $('ageOut').textContent = a; $('age').value = a;
+    $('total').textContent = inr(giM + S.swp);
+    $('sub').innerHTML = 'Guaranteed <b>' + inr(gi) + '</b> a year for 30 years · Mutual fund amount rises 5% every year';
+    $('pGi').textContent = inr(giM); $('pMf').textContent = inr(S.swp);
+    $('pGiA').textContent = 'from age ' + (a + PLAN.payYears + PLAN.waitYears + 1); $('pMfA').textContent = 'from age ' + start;
+    $('oInv').innerHTML = sh(S.gi * PLAN.payYears) + ' plan + ' + sh(S.mf * MF.years) + ' funds';
+    $('oBack').textContent = sh(S.gi * PLAN.ropMultiple);
+    if (r.outYear) { $('oLeftK').textContent = 'Mutual fund money lasts until'; $('oLeft').textContent = 'age ' + (start + r.outYear); }
+    else { $('oLeftK').textContent = 'Left in mutual funds at age ' + end; $('oLeft').textContent = sh(r.left); }
+    document.querySelectorAll('[data-gi]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.gi === S.gi); });
+    document.querySelectorAll('[data-mf]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.mf === S.mf); });
+    document.querySelectorAll('[data-swp]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.swp === S.swp); });
+    document.querySelectorAll('[data-when]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.when === S.when); });
 
     var msg = 'Hi Manoj, I tried the guaranteed income + mutual fund retirement calculator on your website.\n\n' +
       '*My numbers*\n' +
-      '• Age ' + p.age + ', invest for ' + p.pay + ' years, income for ' + p.yrs + ' years\n' +
-      '• Guaranteed plan: ' + fmt(p.prem) + ' a year → ' + fmt(p.gi) + ' a year income' + (p.rop ? ', premiums back at the end' : '') + '\n' +
-      '• Mutual funds: ' + fmt(p.mfa) + ' a year at ' + pc(p.mfr) + '; SWP ' + fmt(p.swp) + ' a month' + (p.stp ? ' +' + pc(p.stp) + ' a year' : '') + ' at ' + pc(p.swr) + '\n\n' +
+      '• Age: ' + a + '\n' +
+      '• Guaranteed income plan: ' + sh(S.gi) + ' a year for 10 years → ' + inr(gi) + ' a year for 30 years\n' +
+      '• Mutual funds: ' + sh(S.mf) + ' a year for 12 years → ' + inr(S.swp) + ' a month\n\n' +
       '*Result*\n' +
-      '• Monthly income at ' + r.start + ': ' + fmt(r.m0) + '\n' +
-      '• Total invested: ' + fmt(r.premTotal + r.mfTotal) + '\n' +
-      (r.outAge ? '• SWP runs out at age ' + r.outAge + '\n' : '• Mutual funds left at ' + r.end + ': ' + fmt(r.left) + '\n') +
-      '\nI would like to plan my retirement like this.';
+      '• Monthly income: ' + inr(giM + S.swp) + ' (guaranteed ' + inr(giM) + ' from age ' + (a + PLAN.payYears + PLAN.waitYears + 1) + ', mutual funds ' + inr(S.swp) + ' from age ' + start + ')\n' +
+      (r.outYear ? '• Mutual fund money lasts until age ' + (start + r.outYear) + '\n' : '• Left in mutual funds at age ' + end + ': ' + sh(r.left) + '\n') +
+      (S.when ? '\n⏱️ Planning to invest: ' + S.when + '\n' : '') +
+      '\nPlease help me plan this.';
     $('wa').href = 'https://wa.me/918790109022?text=' + encodeURIComponent(msg);
   }
-
-  function fill(o) {
-    Object.keys(LIM).forEach(function (k) { $(k).value = MONEY.indexOf(k) >= 0 ? inr(o[k]) : o[k]; });
-    $('rop').checked = o.rop; giTouched = false; render();
-  }
-  Object.keys(LIM).forEach(function (k) {
-    var el = $(k);
-    el.addEventListener('input', function () {
-      if (k === 'gi') giTouched = true;
-      if (k === 'prem' && !giTouched) { var v = num('prem'); if (v != null) $('gi').value = inr(v * 1.25); }
-      render();
-    });
-    if (MONEY.indexOf(k) >= 0) el.addEventListener('blur', function () { var v = num(k); if (v != null) el.value = inr(v); });
+  function setAge(v) { S.age = Math.min(60, Math.max(18, v)); render(); }
+  $('minus').onclick = function () { setAge(S.age - 1); };
+  $('plus').onclick = function () { setAge(S.age + 1); };
+  $('age').oninput = function (e) { setAge(+e.target.value); };
+  document.querySelectorAll('[data-gi]').forEach(function (b) { b.onclick = function () { S.gi = +b.dataset.gi; render(); }; });
+  document.querySelectorAll('[data-mf]').forEach(function (b) { b.onclick = function () { S.mf = +b.dataset.mf; render(); }; });
+  document.querySelectorAll('[data-swp]').forEach(function (b) { b.onclick = function () { S.swp = +b.dataset.swp; render(); }; });
+  document.querySelectorAll('[data-when]').forEach(function (b) {
+    b.onclick = function () { S.when = b.dataset.when; $('whenE').classList.remove('on'); try { sessionStorage.setItem('av_invest_timing', S.when); } catch (e) { } render(); };
   });
-  $('rop').addEventListener('change', render);
-  $('reset').addEventListener('click', function () { fill(DEF); });
-  fill(DEF);
+  $('wa').addEventListener('click', function (e) {
+    if (!S.when) { e.preventDefault(); e.stopImmediatePropagation(); $('whenE').classList.add('on'); return; }
+    try { window.gtag && gtag('event', 'invest_timing', { timing: S.when, page: location.pathname }); } catch (x) { }
+  }, true);
+  render();
 })();
 </script>
 <script defer src="/assets/wa-intent.js"></script></body>
