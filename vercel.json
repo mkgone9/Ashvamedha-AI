@@ -3,6 +3,11 @@
  "trailingSlash": false,
  "redirects": [
   {
+   "source": "/retirement-plan",
+   "destination": "/plans/guaranteed-income-retirement",
+   "permanent": false
+  },
+  {
    "source": "/retirement",
    "destination": "/plans/1-crore-retirement",
    "permanent": false
