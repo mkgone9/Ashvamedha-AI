@@ -3,6 +3,11 @@
  "trailingSlash": false,
  "redirects": [
   {
+   "source": "/income",
+   "destination": "/insurance/guaranteed-income/10-pay-30-year-monthly-income",
+   "permanent": false
+  },
+  {
    "source": "/retirement-plan",
    "destination": "/plans/guaranteed-income-retirement",
    "permanent": false
