@@ -44,6 +44,17 @@ body{padding-bottom:88px}
 .par p b{color:var(--ink)}
 .sec-t{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:22px 2px 10px}
 .fld[hidden]{display:none}
+.tf{display:inline-block;background:var(--green-bg);color:var(--green);font-weight:800;font-size:12.5px;border-radius:100px;padding:3px 9px;margin-left:6px}
+.tf[hidden]{display:none}
+.note-s{font-size:12px;color:var(--sub);margin-top:12px;font-style:italic}
+.nri{font-size:13.5px;font-weight:700;color:var(--blue);margin-top:8px}
+.die .art{margin-top:4px}
+.dlist{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:6px}
+.dl{border-radius:14px;padding:13px 14px;text-align:center;background:#f4f6fa;font-size:16px}
+.dl.big{background:var(--blue-bg)}
+.dl.big span{display:block;font-size:14px;font-weight:700;color:var(--blue)}
+.dl.big b{display:block;font-size:clamp(30px,9vw,40px);font-weight:800;color:var(--blue);line-height:1.15}
+.plus{text-align:center;font-size:26px;font-weight:800;color:var(--sub);line-height:1}
 @media(min-width:560px){.ben{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -59,6 +70,7 @@ body{padding-bottom:88px}
     <span class="tag">Family Income Plan</span>
     <h1>Pay for 10 years.<br><span>Income every year for 40 years.</span></h1>
     <p class="lead">An income that keeps coming for your family, a big amount at the end, and life cover from day one.</p>
+    <p class="nri">🌍 For resident Indians and NRIs</p>
     <svg class="art" viewBox="0 0 520 210" role="img" aria-label="A family with a yearly income and a lump sum at the end">
       <rect x="0" y="0" width="520" height="210" rx="18" fill="#eef6f1"/>
       <circle cx="250" cy="40" r="20" fill="#f6c453"/>
@@ -94,7 +106,8 @@ body{padding-bottom:88px}
     </div>
     <div class="q-block">
       <div class="q"><i>2</i>How much can you pay every year?</div>
-      <div class="opts three" role="group" aria-label="Yearly premium">
+      <div class="opts" role="group" aria-label="Yearly premium">
+        <button class="opt" type="button" data-amt="100000" aria-pressed="false">₹1 L</button>
         <button class="opt" type="button" data-amt="250000" aria-pressed="false">₹2.5 L</button>
         <button class="opt" type="button" data-amt="500000" aria-pressed="true">₹5 L</button>
         <button class="opt" type="button" data-amt="1000000" aria-pressed="false">₹10 L</button>
@@ -105,7 +118,7 @@ body{padding-bottom:88px}
 
   <section class="card res" aria-live="polite">
     <div class="res-line"><span class="k">Your income every year, for 40 years</span></div>
-    <div class="res-sub">Starts from the beginning of year 2</div>
+    <div class="res-sub">Starts from the beginning of year 2 <span class="tf" id="tf">✓ Tax free</span></div>
     <div class="two">
       <div class="sc hi">
         <div class="t">If returns are 8%</div>
@@ -124,17 +137,34 @@ body{padding-bottom:88px}
     </div>
     <div class="payline"><span>You pay in total<br><small style="color:var(--sub)" id="payS"></small></span><b id="pay">—</b></div>
     <ol class="tl" id="tl" style="margin-top:18px"></ol>
+    <p class="note-s">This is just an illustration. Actual returns may change.</p>
   </section>
 
-  <div class="sec-t">What your family gets</div>
-  <div class="ben">
-    <div class="bi b1"><div class="ic">💰</div><div><h4>Income every year</h4><p>A yearly income from the start of year 2, for 40 years. Use it for your expenses, your child's studies or your retirement.</p></div></div>
-    <div class="bi b2"><div class="ic">🛡️</div><div><h4>Death benefit</h4><p id="bDeath">If something happens to you, your family gets the life cover amount.</p></div></div>
-    <div class="bi b3"><div class="ic">🤝</div><div><h4>Premiums are paid for you</h4><p>If something happens during the 10 payment years, the company pays the remaining premiums. Your family doesn't pay anything more.</p></div></div>
-    <div class="bi b4"><div class="ic">♾️</div><div><h4>The plan continues</h4><p>Even after a death claim, the policy continues. The yearly income keeps going to your nominee, and the maturity amount is paid at the end.</p></div></div>
-    <div class="bi b5"><div class="ic">🧾</div><div><h4>Tax benefits</h4><p id="bTax"></p></div></div>
-    <div class="bi b6"><div class="ic">🌍</div><div><h4>For Indians and NRIs</h4><p>Resident Indians and NRIs can both take this plan.</p></div></div>
-  </div>
+  <section class="card die">
+    <div class="q" style="margin-bottom:6px">What happens if I die? 🕊️</div>
+    <svg class="art" viewBox="0 0 520 200" role="img" aria-label="A family safe under a shield">
+      <rect x="0" y="0" width="520" height="200" rx="18" fill="#eef3fd"/>
+      <path d="M260 22 L360 52 L360 104 C360 150 318 176 260 190 C202 176 160 150 160 104 L160 52 Z" fill="#fff" stroke="#1f6feb" stroke-width="4"/>
+      <path d="M260 34 L348 61 L348 104 C348 143 312 165 260 178 C208 165 172 143 172 104 L172 61 Z" fill="#e8eefb"/>
+      <g transform="translate(214 84)">
+        <circle cx="16" cy="12" r="11" fill="#8b5a3c"/><rect x="5" y="25" width="23" height="40" rx="10" fill="#1f6feb"/>
+        <circle cx="76" cy="14" r="10" fill="#8b5a3c"/><rect x="66" y="26" width="21" height="38" rx="10" fill="#e5892f"/>
+        <circle cx="46" cy="36" r="8" fill="#8b5a3c"/><rect x="38" y="46" width="16" height="22" rx="7" fill="#7c4ddb"/>
+      </g>
+      <path d="M244 60 l10 10 l20 -22" fill="none" stroke="#14955b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90" y="108" font-family="Outfit,sans-serif" font-size="15" font-weight="800" fill="#1f6feb" text-anchor="middle">Family</text>
+      <text x="90" y="126" font-family="Outfit,sans-serif" font-size="15" font-weight="800" fill="#1f6feb" text-anchor="middle">secured</text>
+      <text x="432" y="108" font-family="Outfit,sans-serif" font-size="15" font-weight="800" fill="#14955b" text-anchor="middle">Income</text>
+      <text x="432" y="126" font-family="Outfit,sans-serif" font-size="15" font-weight="800" fill="#14955b" text-anchor="middle">continues</text>
+    </svg>
+    <div class="dlist">
+      <div class="dl big"><span>Death benefit</span><b id="dCover">—</b></div>
+      <div class="plus">+</div>
+      <div class="dl"><b>Future premiums paid by the company</b></div>
+      <div class="plus">+</div>
+      <div class="dl"><b>Annual income continues for your family</b></div>
+    </div>
+  </section>
 
   <section class="card par" style="margin-top:14px">
     <div class="q" style="margin-bottom:0">What is a participating plan? 🤔</div>
@@ -149,7 +179,7 @@ body{padding-bottom:88px}
     <a class="btn btn-line" href="tel:8790109022">📞 Call +91 87901 09022</a>
   </section>
 
-  <p class="fine">This is a participating life insurance plan. Yearly income and maturity amounts are not guaranteed; they depend on the bonuses the insurer declares. The figures show two assumed returns of 8% and 4% a year; these are not the upper or lower limit of what you may get. Numbers are approximate, based on the insurer's benefit illustration for a 30-year-old male paying ₹5 L a year, scaled for other amounts; actual figures depend on age and come from the insurer's official quote. Tax benefits are as per current tax laws and may change; income and maturity are tax-free only if your total yearly premium across such policies is ₹5 L or less. Insurance is the subject matter of solicitation.</p>
+  <p class="fine">This is just an illustration; actual returns may change. This is a participating plan, so the yearly income and maturity are not guaranteed. Figures are approximate, for a 30-year-old; your exact numbers come from the insurer's quote. Insurance is the subject matter of solicitation.</p>
 </main>
 
 <div class="bar"><div class="bar-in">
@@ -205,14 +235,12 @@ body{padding-bottom:88px}
     $('a8').textContent = sh(r.a8); $('a4').textContent = sh(r.a4);
     $('pay').textContent = sh(r.pay); $('payS').textContent = inr(a) + ' a year × 10 years';
     $('whoLine').innerHTML = WHO[S.who][2];
-    $('bDeath').innerHTML = 'If something happens to you, your family gets <b>' + sh(r.cover) + '</b> straight away.';
-    $('bTax').innerHTML = a <= 500000
-      ? 'Premium up to ₹1.5 L can be deducted under Section 80C (old tax regime). With a yearly premium of ₹5 L or less, the <b>income and maturity are tax-free</b>.'
-      : 'Premium up to ₹1.5 L can be deducted under Section 80C (old tax regime). With a yearly premium above ₹5 L, the income and maturity are <b>taxable</b>.';
+    $('dCover').textContent = sh(r.cover).replace(' L', ' Lakhs').replace(' Cr', ' Crore');
+    $('tf').hidden = a > 500000;
     var steps = [
       ['c-blue', '1', 'You pay', '<span class="amt">' + inr(a) + '</span> every year for 10 years'],
       ['c-green', '2', 'Income starts', 'From the beginning of year 2: <span class="amt">' + inr(r.i8) + '</span> a year at 8% (' + inr(r.i4) + ' at 4%), for 40 years'],
-      ['c-orange', '11', 'Payments stop', 'You stop paying. The income keeps coming.'],
+      ['c-orange', '10', 'Payments stop', 'Your last payment. The income keeps coming.'],
       ['c-purple', '40', 'Maturity', '<span class="lbl">Lump sum at the end</span><span class="lump">' + sh(r.m8) + ' at 8% · ' + sh(r.m4) + ' at 4%</span>']];
     $('tl').innerHTML = steps.map(function (x) { return '<li class="' + x[0] + '"><div><div class="dot">' + x[1] + '</div><div class="tl-age">year</div></div><div class="tl-t"><b>' + x[2] + '</b><span>' + x[3] + '</span></div></li>'; }).join('');
     document.querySelectorAll('[data-amt]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.amt === a); });
