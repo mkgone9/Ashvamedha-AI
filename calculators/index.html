@@ -684,42 +684,34 @@ footer{background:#fff!important;border-top:1px solid var(--line)!important}
 footer .nav-brand b{color:var(--ink)!important}.foot-desc,.foot-links a,.foot-links span,.foot-bottom p{color:#64748b!important}.foot-h{color:var(--blue)!important}.foot-links a:hover,.foot-links span:hover{color:var(--blue)!important}.foot-bottom{border-top:1px solid var(--line)!important}
 .foot-bottom a{color:var(--blue)!important}
 @media(max-width:480px){nav{padding:10px 4%!important}.nav-brand b{font-size:13px}}
-/* ── STP tab: money-flow visual ── */
+/* ── STP tab ── */
 #av-panel-stp .av-results{overflow:clip;padding-top:0}
-#av-panel-stp .av-hero-num{margin:0 -34px 24px;padding:30px 20px 28px;border:0;background:radial-gradient(420px 200px at 88% -20%,#60a5fa 0,transparent 70%),linear-gradient(135deg,#1e3a8a,#2563eb)}
-#av-panel-stp .av-hl{color:#cfe0ff!important}#av-panel-stp .av-hv{color:#fff!important}#av-panel-stp .av-hs{color:#dbe8ff!important;font-size:15px}
+#av-panel-stp .av-hero-num{margin:0 -34px 24px;padding:28px 34px;border:0;background:#13295c;text-align:left}
+#av-panel-stp .av-hl{color:#b9c8e8!important;font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}
+#av-panel-stp .av-hv{color:#fff!important;font-size:clamp(38px,6vw,50px);line-height:1.15;margin:4px 0}
+#av-panel-stp .av-hs{color:#b9c8e8!important;font-size:14px}
 #av-panel-stp .av-chartbox{display:none!important}
-#av-panel-stp .av-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-#av-panel-stp .av-tile{padding:15px 16px;border-radius:16px}
-#av-panel-stp .av-tile .k{font-size:13px}
-#av-panel-stp .av-tile:nth-child(2){order:-1;grid-column:1/-1;border:0;padding:18px 20px;background:radial-gradient(260px 140px at 95% 0,#34d399 0,transparent 70%),linear-gradient(135deg,#0b6b41,#12915a)}
-#av-panel-stp .av-tile:nth-child(2) .k{color:#d5f7e6}#av-panel-stp .av-tile:nth-child(2) .v{color:#fff;font-size:clamp(28px,5vw,36px);line-height:1.15;font-weight:800}
-.stpv{margin-bottom:22px;color:var(--ink)}
-.stpv-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(56px,.7fr) minmax(0,1fr);align-items:center}
-.stpv-tank{position:relative;height:150px;border-radius:14px 14px 26px 26px;background:#eef2f8;box-shadow:inset 0 0 0 3px #d5ddea;overflow:hidden}
-.stpv-fill{position:absolute;left:3px;right:3px;bottom:3px;border-radius:0 0 23px 23px;transition:height .35s ease;background:linear-gradient(#fbbf24,#e8930c)}
-.stpv-eq .stpv-fill{background:linear-gradient(#5b9bff,#1d4ed8)}
-.stpv-fill::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10'%3E%3Cpath d='M0 10V5Q15-3 30 5T60 5V10Z' fill='%23fbbf24'/%3E%3C/svg%3E") repeat-x;animation:stpwave 2.4s linear infinite}
-.stpv-eq .stpv-fill::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10'%3E%3Cpath d='M0 10V5Q15-3 30 5T60 5V10Z' fill='%235b9bff'/%3E%3C/svg%3E")}
-.stpv-fill.nil::before{display:none}
-.stpv-pipe{position:relative;height:26px;margin:0 -3px;background:#eef2f8;box-shadow:inset 0 3px #d5ddea,inset 0 -3px #d5ddea;overflow:hidden;z-index:1}
-.stpv-pipe i{position:absolute;top:4px;left:-20px;width:18px;height:18px;border-radius:50%;background:#fbbf24;border:2px solid #b45309;color:#7c2d12;font:800 11px/14px Outfit,sans-serif;text-align:center;animation:stpcoin 2.1s linear infinite}
-.stpv-pipe i:nth-child(2){animation-delay:-.7s}.stpv-pipe i:nth-child(3){animation-delay:-1.4s}
-.stpv-pipe.off i{display:none}
-.stpv-lab{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:#526079;line-height:1.3}
-.stpv-lab b{display:block;font-size:21px;font-weight:800;color:#a85a05;font-variant-numeric:tabular-nums}.stpv-lab div:last-child{text-align:right}.stpv-lab div:last-child b{color:#1d4ed8}
-.stpv-bars{display:flex;align-items:flex-end;gap:3px;height:92px;margin-top:20px;cursor:pointer;touch-action:pan-y}
-.stpv-bars div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;opacity:.38;transition:opacity .2s}
-.stpv-bars div.on{opacity:1}
-.stpv-bars u{background:#f5a524;border-radius:4px 4px 0 0}.stpv-bars s{background:#2563eb;margin-top:1px}
-.stpv-ctl{display:flex;align-items:center;gap:14px;margin-top:12px}
-.stpv-play{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#2563eb;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(37,99,235,.35)}
-.stpv-play svg{width:20px;height:20px;fill:currentColor}
-.stpv-play:focus-visible,.stpv input:focus-visible{outline:3px solid #f5a524;outline-offset:3px}
-.stpv-ctl label{flex:1;min-width:0;font-size:15px;font-weight:700}
-.stpv-ctl input{width:100%;margin:6px 0 0;accent-color:#2563eb;height:22px;cursor:pointer;display:block}
-@keyframes stpwave{to{background-position-x:60px}}@keyframes stpcoin{to{left:100%}}
-@media(max-width:900px){#av-panel-stp .av-hero-num{margin-inline:-16px}}
+#av-panel-stp .av-tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0;margin:0 0 18px}
+#av-panel-stp .av-tile{background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:2px 10px 2px 16px}
+#av-panel-stp .av-tile:first-child{border-left:0;padding-left:0}
+#av-panel-stp .av-tile .k{font-size:13px}#av-panel-stp .av-tile .v{font-size:clamp(17px,2.6vw,21px)}
+#av-panel-stp .av-split{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.stpv{margin-bottom:24px;color:var(--ink)}
+.stpv-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:12px}
+.stpv-top b{font-size:16px;font-weight:700}.stpv-top span{font-size:14px;color:#526079}
+.stpv-lab{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;font-size:13px;color:#526079}
+.stpv-lab div::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:#b4c0d6}.stpv-lab div:last-child::before{background:#2563eb}
+.stpv-lab b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35}
+.stpv-plot{position:relative;border-radius:4px}
+.stpv-plot:focus-within{outline:2px solid #2563eb;outline-offset:4px}
+.stpv-bars{display:flex;align-items:flex-end;gap:4px;height:168px;border-bottom:1px solid #94a3b8;background:repeating-linear-gradient(to bottom,#e6eaf2 0 1px,transparent 1px 42px)}
+.stpv-bars div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.stpv-bars u{background:#dbe1ec}.stpv-bars s{background:#86a8f3}
+.stpv-bars .on u{background:#a9b7d0}.stpv-bars .on s{background:#2563eb}
+.stpv-plot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}
+.stpv-ax{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:#526079}
+@media(max-width:900px){#av-panel-stp .av-hero-num{margin-inline:-16px;padding:24px 16px}}
+@media(max-width:480px){#av-panel-stp .av-tile{padding:2px 4px 2px 10px}#av-panel-stp .av-tile .k{font-size:12px}#av-panel-stp .av-tile .v{font-size:16px}.stpv-bars{gap:2px}}
 </style>
   <div class="av-studio-page" id="av-studio-root"></div>
 </section>
@@ -2006,33 +1998,22 @@ function stpVisual(sec, r) {
   let v = sec.stpv;
   if (!v) {
     const box = h('div', { class: 'stpv', html:
-      '<div class="stpv-flow"><div class="stpv-tank"><div class="stpv-fill"></div></div><div class="stpv-pipe" aria-hidden="true"><i>₹</i><i>₹</i><i>₹</i></div><div class="stpv-tank stpv-eq"><div class="stpv-fill"></div></div></div>' +
-      '<div class="stpv-lab"><div>Parking fund<b></b></div><div>Equity<b></b></div></div><div class="stpv-bars" aria-hidden="true"></div>' +
-      '<div class="stpv-ctl"><button type="button" class="stpv-play" aria-label="Play"></button><label><span></span><input type="range" min="0" aria-label="Month"></label></div>' });
-    sec.slot.hero.after(box);
-    const q = (s) => box.querySelector(s), qa = (s) => box.querySelectorAll(s);
-    v = sec.stpv = { fills: qa('.stpv-fill'), vals: qa('.stpv-lab b'), pipe: q('.stpv-pipe'), bars: q('.stpv-bars'), play: q('.stpv-play'), cap: q('.stpv-ctl span'), rng: q('input'), m: null, timer: 0 };
-    v.icon = () => { v.play.innerHTML = v.timer ? '<svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>' : '<svg viewBox="0 0 20 20"><path d="M5 2.5v15l12-7.5z"/></svg>'; v.play.setAttribute('aria-label', v.timer ? 'Pause' : 'Play'); };
-    v.stop = () => { clearInterval(v.timer); v.timer = 0; v.icon(); };
+      '<div class="stpv-top"><b>Transfer schedule</b><span></span></div><div class="stpv-lab"><div>Parking fund<b></b></div><div>Equity<b></b></div></div>' +
+      '<div class="stpv-plot"><div class="stpv-bars" aria-hidden="true"></div><input type="range" min="0" aria-label="Month"></div><div class="stpv-ax"><span>Today</span><span></span></div>' });
+    sec.slot.split.after(box);
+    const q = (s) => box.querySelector(s);
+    v = sec.stpv = { vals: box.querySelectorAll('.stpv-lab b'), bars: q('.stpv-bars'), cap: q('.stpv-top span'), end: q('.stpv-ax span:last-child'), rng: q('input'), m: null };
     v.show = (m) => {
-      const S = v.steps, n = S.length - 1; v.m = m = Math.min(Math.max(m, 0), n); const s = S[m];
-      [s.park, s.eq].forEach((x, i) => { const p = x / v.top * 88; v.fills[i].style.height = p + '%'; v.fills[i].classList.toggle('nil', p < 1); v.vals[i].textContent = fmtC(x); });
-      v.pipe.classList.toggle('off', m >= n || S[0].park < 1);
-      [...v.bars.children].forEach((b, i) => b.classList.toggle('on', i <= m));
-      v.rng.value = m; v.cap.textContent = m ? 'Month ' + m + ' of ' + n : 'Today'; v.rng.setAttribute('aria-valuetext', v.cap.textContent);
+      const n = v.steps.length - 1, s = v.steps[v.m = Math.min(Math.max(m, 0), n)];
+      v.vals[0].textContent = fmtC(s.park); v.vals[1].textContent = fmtC(s.eq);
+      [...v.bars.children].forEach((b, i) => b.classList.toggle('on', i === v.m));
+      v.rng.value = v.m; v.cap.textContent = v.m ? 'Month ' + v.m + ' of ' + n : 'Today'; v.rng.setAttribute('aria-valuetext', v.cap.textContent);
     };
-    v.play.addEventListener('click', () => {
-      if (v.timer) return v.stop();
-      if (v.m >= v.steps.length - 1) v.show(0);
-      v.timer = setInterval(() => { v.show(v.m + 1); if (v.m >= v.steps.length - 1) v.stop(); }, Math.max(140, 5000 / v.steps.length)); v.icon();
-    });
-    v.rng.addEventListener('input', () => { v.stop(); v.show(+v.rng.value); });
-    const pick = (e) => { if (e.type === 'pointermove' && !e.buttons) return; const b = v.bars.getBoundingClientRect(); v.stop(); v.show(Math.floor((e.clientX - b.left) / b.width * v.steps.length)); };
-    v.bars.addEventListener('pointerdown', pick); v.bars.addEventListener('pointermove', pick);
-    v.icon();
+    v.rng.addEventListener('input', () => v.show(+v.rng.value));
+    v.rng.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || e.buttons) return; const b = v.rng.getBoundingClientRect(); v.show(Math.floor((e.clientX - b.left) / b.width * v.steps.length)); });
   }
-  const frac = v.m == null ? 1 / 3 : v.m / (v.steps.length - 1);
-  v.steps = steps; v.top = top; v.rng.max = last;
+  const frac = v.m == null ? 0.5 : v.m / (v.steps.length - 1);
+  v.steps = steps; v.rng.max = last; v.end.textContent = 'Month ' + last;
   v.bars.innerHTML = steps.map(s => '<div><u style="height:' + s.park / top * 100 + '%"></u><s style="height:' + s.eq / top * 100 + '%"></s></div>').join('');
   v.show(Math.round(frac * last));
 }
@@ -2054,6 +2035,7 @@ registerCalc('stp', 'STP', '🔄', () => [
         { k: 'Value After ' + v.years + ' Years', v: fmtC(r.fv) },
         { k: 'Wealth Gained', v: fmtC(r.gain), tone: 'g' },
       ],
+      split: [{ label: 'Invested', value: r.invested, color: '#b4c0d6' }, { label: 'Returns', value: r.gain, color: '#12915a' }],
       chart: {
         title: 'How Your Money Moves', xs: r.steps.map(s => s.month), xTitle: 'Month', xFmt: (x) => 'M' + Math.round(x),
         series: [
