@@ -42,7 +42,7 @@
   "priceRange": "₹₹",
   "serviceType": ["Mutual Fund Advisory", "Insurance Advisory", "Wealth Management", "Portfolio Management"]
 }</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What financial calculators are available on Ashvamedha Finance website?","acceptedAnswer":{"@type":"Answer","text":"We offer 11 free calculators: SIP (with SWP), Step-Up SIP, Lumpsum, Retirement Corpus, FIRE Number, Goal Planner, Home Loan vs Investing, Car Loan vs Cash, Rent vs Buy, Mutual Funds vs Real Estate, and FD vs Mutual Fund. Every calculator can be downloaded as a PDF report."}},{"@type":"Question","name":"How accurate is the SIP calculator?","acceptedAnswer":{"@type":"Answer","text":"Our SIP calculator uses the standard SIP formula used by fund houses and investing apps (monthly rate = annual return ÷ 12, invested at the start of each month). For example, \u20b95,000/month at 12% p.a. for 10 years grows to about \u20b911.62 lakh. Actual mutual fund returns are market-linked and not guaranteed."}},{"@type":"Question","name":"How much SIP do I need for retirement?","acceptedAnswer":{"@type":"Answer","text":"Use our free Retirement Calculator. As a benchmark: to retire at 60 with current expenses of \u20b950,000/month, you need roughly \u20b95.5\u20137.5 crore, depending on whether you plan for money to last to age 80 or 90 (6% inflation, 8% return after retirement). Starting at 30 with nothing saved, that takes a SIP of about \u20b915,500\u201321,000/month at 12% returns."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What financial calculators are available on Ashvamedha Finance website?","acceptedAnswer":{"@type":"Answer","text":"We offer 12 free calculators: SIP (with SWP), Step-Up SIP, Lumpsum, STP, Retirement Corpus, FIRE Number, Goal Planner, Home Loan vs Investing, Car Loan vs Cash, Rent vs Buy, Mutual Funds vs Real Estate, and FD vs Mutual Fund. Every calculator can be downloaded as a PDF report."}},{"@type":"Question","name":"How accurate is the SIP calculator?","acceptedAnswer":{"@type":"Answer","text":"Our SIP calculator uses the standard SIP formula used by fund houses and investing apps (monthly rate = annual return ÷ 12, invested at the start of each month). For example, \u20b95,000/month at 12% p.a. for 10 years grows to about \u20b911.62 lakh. Actual mutual fund returns are market-linked and not guaranteed."}},{"@type":"Question","name":"How much SIP do I need for retirement?","acceptedAnswer":{"@type":"Answer","text":"Use our free Retirement Calculator. As a benchmark: to retire at 60 with current expenses of \u20b950,000/month, you need roughly \u20b95.5\u20137.5 crore, depending on whether you plan for money to last to age 80 or 90 (6% inflation, 8% return after retirement). Starting at 30 with nothing saved, that takes a SIP of about \u20b915,500\u201321,000/month at 12% returns."}}]}</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -781,6 +781,22 @@ footer .nav-brand b{color:var(--ink)!important}.foot-desc,.foot-links a,.foot-li
     const fv = o.amount * Math.pow(1 + o.retPct / 100, o.years);
     return { fv, invested: o.amount, gain: fv - o.amount, yearly };
   };
+  // STP: part (or all) of a lumpsum waits in a parking fund and moves to equity in equal monthly transfers.
+  E.stp = (o) => {
+    const i = Math.pow(1 + o.parkPct / 100, 1 / 12) - 1, j = Math.pow(1 + o.retPct / 100, 1 / 12) - 1;
+    const now = Math.min(o.now || 0, o.amount), parked = o.amount - now, monthly = parked / o.months, N = E.nMonths(o.years);
+    let park = parked, eq = now;
+    const steps = [{ month: 0, moved: 0, park, eq }];
+    for (let k = 1; k <= N; k++) {
+      park *= (1 + i); eq *= (1 + j);
+      if (k <= o.months) {
+        const moved = k === o.months ? park : monthly;   // the last transfer also carries what the parking fund earned
+        park -= moved; eq += moved;
+        steps.push({ month: k, moved, park: Math.max(park, 0), eq });
+      }
+    }
+    return { fv: eq, invested: o.amount, gain: eq - o.amount, now, parked, monthly, steps };
+  };
   E.real = (v, infPct, years) => v / Math.pow(1 + infPct / 100, years);
 
   /* ───────── SWP ───────── */
@@ -1140,6 +1156,7 @@ window.AVS = (function () {
     if (f.type === 'money') return fmtC(v);
     if (f.type === 'pct') return (+v).toFixed(2).replace(/\.?0+$/, '') + '%';
     if (f.type === 'yrs') return v + ' years';
+    if (f.type === 'mths') return v + ' months';
     if (f.type === 'tog') return v ? 'Yes' : 'No';
     if (f.type === 'seg' || f.type === 'sel') { const o = (f.options || []).find(o => o.v === v); return o ? o.label : String(v); }
     return String(v);
@@ -1336,6 +1353,7 @@ window.AVS = (function () {
       if (f.type === 'money') disp = fmtC(v);
       else if (f.type === 'pct') disp = (+v).toFixed(2).replace(/\.?0+$/, '') + '%';
       else if (f.type === 'yrs') disp = v + ' years';
+      else if (f.type === 'mths') disp = v + ' months';
       else if (f.type === 'tog') disp = v ? 'Yes' : 'No';
       else if (f.type === 'seg' || f.type === 'sel') { const o = (f.options || []).find(o => o.v === v); disp = o ? o.label : String(v); }
       else disp = String(v);
@@ -1539,6 +1557,7 @@ const F = {
   money: (k, label, o) => Object.assign({ k, label, type: 'money', min: 1000, max: 1e7, step: 1000, def: 100000, scale: 'log' }, o),
   pct: (k, label, o) => Object.assign({ k, label, type: 'pct', min: 0, max: 30, step: 0.5, def: 10, hardMin: 0, hardMax: 100 }, o),
   yrs: (k, label, o) => Object.assign({ k, label, type: 'yrs', min: 1, max: 40, step: 1, def: 10, hardMin: 1, hardMax: 70 }, o),
+  mths: (k, label, o) => Object.assign({ k, label, type: 'mths', min: 3, max: 36, step: 1, def: 12, hardMin: 1, hardMax: 36 }, o),
   seg: (k, label, options, def, o) => Object.assign({ k, label, type: 'seg', options, def }, o),
   tog: (k, label, def, o) => Object.assign({ k, label, type: 'tog', def }, o),
   sel: (k, label, options, def, o) => Object.assign({ k, label, type: 'sel', options, def }, o)
@@ -1566,7 +1585,7 @@ const parseInput = (s) => { const n = parseFloat(String(s).replace(/[^\d.]/g, ''
 const rangeLabel = (f, which) => {
   const v = which === 'min' ? (f.zeroOk ? 0 : f.min) : f.max;
   if (f.type === 'money') return fmtC(v).replace(/\.00 /, ' ');
-  return v + (f.type === 'pct' ? '%' : (f.unit === 'age' ? '' : (f.type === 'yrs' ? (v === 1 ? ' yr' : ' yrs') : '')));
+  return v + (f.type === 'pct' ? '%' : (f.unit === 'age' ? '' : (f.type === 'yrs' ? (v === 1 ? ' yr' : ' yrs') : (f.type === 'mths' ? ' months' : ''))));
 };
 
 /* ── build one input control; returns {el, set(v), refresh()} ── */
@@ -1592,7 +1611,7 @@ function buildField(f, sec) {
     ctl.set = (v) => { s.value = String(v); };
   } else {
     const isMoney = f.type === 'money';
-    const unit = f.type === 'pct' ? '%' : (f.unit === 'age' ? 'yrs' : (f.type === 'yrs' ? 'yrs' : ''));
+    const unit = f.type === 'pct' ? '%' : (f.unit === 'age' ? 'yrs' : (f.type === 'yrs' ? 'yrs' : (f.type === 'mths' ? 'mths' : '')));
     const inp = h('input', { id, type: 'text', inputmode: isMoney ? 'numeric' : 'decimal', autocomplete: 'off', spellcheck: 'false', 'aria-label': f.label });
     const box = h('div', { class: 'av-inp' + (isMoney ? ' pre' : '') }, isMoney ? h('b', null, '₹') : null, inp, unit ? h('em', null, unit) : null);
     const rmax = f.scale === 'log' ? 1000 : f.max, rmin = f.scale === 'log' ? 0 : f.min;
@@ -1713,7 +1732,7 @@ function mountSection(cfg, host, calc) {
   slot.hero.append(slot.hl, slot.hv, slot.hs);
   slot.ctitle = h('div', { class: 'av-ctitle' }); slot.legend = h('div', { class: 'av-legend' }); slot.canvas = h('canvas', { role: 'img', 'aria-label': 'Chart' });
   slot.chartbox.append(slot.ctitle, slot.legend, slot.canvas);
-  slot.tbl.append(h('summary', null, 'Year-by-year breakdown'), h('div', { class: 'in' }, h('div', { class: 'av-tblwrap' }, slot.table = h('table', { class: 'av-tbl' }))));
+  slot.tbl.append(h('summary', null, cfg.tableTitle || 'Year-by-year breakdown'), h('div', { class: 'in' }, h('div', { class: 'av-tblwrap' }, slot.table = h('table', { class: 'av-tbl' }))));
   slot.method.append(h('summary', null, 'How this is calculated'), slot.methodIn = h('div', { class: 'in' }));
   slot.actions.append(
     h('a', { class: 'av-btn pri', target: '_blank', rel: 'noopener', 'data-act': 'wa' }, 'Make it real with Manoj →'),
@@ -1942,6 +1961,39 @@ registerCalc('lumpsum', 'Lumpsum', '💰', () => [
     F.yrs('years', 'Investment Duration', { min: 1, max: 40, def: 10 }),
   ], compute: lumpCompute },
   swpCfg('Lump'),
+]);
+
+/* ── STP ── */
+registerCalc('stp', 'STP', '🔄', () => [
+  { id: 'stp', title: 'STP Calculator', tableTitle: 'Month-by-month breakdown', blurb: 'See how much to move from a parking fund into equity every month.', fields: [
+    F.money('amount', 'Total Amount', { min: 100000, max: 200000000, step: 50000, def: 1000000 }),
+    F.money('now', 'Invest in Equity Today (optional)', { min: 50000, max: 100000000, step: 50000, def: 0, zeroOk: true }),
+    F.mths('months', 'STP Period'),
+    F.pct('parkPct', 'Parking Fund Return', { min: 0, max: 10, step: 0.5, def: 6, hint: 'The fund where your money waits, such as an arbitrage or liquid fund.' }),
+    F.pct('retPct', 'Expected Equity Return', { min: 1, max: 30, step: 0.5, def: 12 }),
+    F.yrs('years', 'Investment Duration', { min: 3, max: 40, def: 10, hardMin: 3 }),
+  ], compute: (v) => {
+    const r = E.stp(v), all = r.parked < 1;
+    return {
+      hero: { label: 'Monthly STP Amount', value: r.monthly, fmt: fmtC, sub: all ? 'The full amount goes into equity today' : 'For ' + v.months + ' months' },
+      tiles: [
+        { k: 'Total Invested', v: fmtC(r.invested) },
+        { k: 'Value After ' + v.years + ' Years', v: fmtC(r.fv) },
+        { k: 'Wealth Gained', v: fmtC(r.gain), tone: 'good' },
+      ],
+      chart: {
+        title: 'How Your Money Moves', xs: r.steps.map(s => s.month), xTitle: 'Month', xFmt: (x) => 'M' + Math.round(x),
+        series: [
+          { name: 'Parking fund', color: '#94a3b8', values: r.steps.map(s => s.park) },
+          { name: 'Equity', color: '#2563eb', values: r.steps.map(s => s.eq), fill: true },
+        ]
+      },
+      insights: [],
+      table: { cols: ['Month', 'Transfer', 'Parking fund', 'Equity'], rows: r.steps.slice(1).map(s => [s.month, fmtC(s.moved), fmtC(s.park), fmtC(s.eq)]) },
+      method: 'Monthly STP = (total amount − amount invested today) ÷ STP months. Transfers happen at the end of each month, and the last one also moves what the parking fund earned. Both returns compound monthly at the yearly rate you set. Tax and exit load are not included. Returns are assumptions, not guarantees.',
+      _raw: r
+    };
+  } },
 ]);
 
 /* ── SWP (linked, corpus auto-fed from the calculator above) ── */
@@ -2396,7 +2448,7 @@ if (document.readyState !== 'loading') {
       <div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:10px;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
         <span style="color:#c9a84c;margin-right:10px">Q.</span>What financial calculators are available on Ashvamedha Finance website?
       </div>
-      <div style="font-size:14px;color:rgba(255,255,255,.65);line-height:1.8;padding-left:24px">We offer 11 free calculators: SIP (with SWP), Step-Up SIP, Lumpsum, Retirement Corpus, FIRE Number, Goal Planner, Home Loan vs Investing, Car Loan vs Cash, Rent vs Buy, Mutual Funds vs Real Estate, and FD vs Mutual Fund. Every calculator can be downloaded as a PDF report.</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.65);line-height:1.8;padding-left:24px">We offer 12 free calculators: SIP (with SWP), Step-Up SIP, Lumpsum, STP, Retirement Corpus, FIRE Number, Goal Planner, Home Loan vs Investing, Car Loan vs Cash, Rent vs Buy, Mutual Funds vs Real Estate, and FD vs Mutual Fund. Every calculator can be downloaded as a PDF report.</div>
     </div>
     <div style="border-bottom:1px solid rgba(255,255,255,.08);padding:20px 0;">
       <div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:10px;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
