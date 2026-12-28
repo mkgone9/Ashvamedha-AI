@@ -23,11 +23,15 @@
                 or premium × oldMult at/after oldAge
    taxLimit     yearly premium above which gains are taxed  500000
    defaultAmt   pre-selected premium                    500000
+   defaultWho   optional: self | spouse | child | parent 'self'
+   leadEvent    optional: Analytics event on WhatsApp send
+   onRender     optional: function(state, result) after each update
    ═══════════════════════════════════════════════════════════════ */
 (function(){
 const P=window.PLAN,WA='918790109022',$=id=>document.getElementById(id);
-const S={who:'self',age:35,amt:P.defaultAmt};
 const AGE={self:[18,60,35,'Your age'],spouse:[18,60,32,"Spouse's age"],child:[0,17,5,"Child's age"],parent:[40,65,55,"Parent's age"]};
+const S={who:P.defaultWho||'self',age:AGE[P.defaultWho||'self'][2],amt:P.defaultAmt};
+const put=(id,v,k)=>{const e=$(id);if(e)e[k||'textContent']=v;};
 const startYr=P.payYears+P.waitYears+1, endYr=P.payYears+P.waitYears+P.incomeYears;
 
 function rateFor(amt){
@@ -51,16 +55,17 @@ function render(){
   $('income').textContent=inr(m.income);$('barInc').textContent=inr(m.income);
   $('sub').innerHTML=`Starting at age <b>${age+startYr}</b>`+(back?` · Plus <b>${sh(back)} back</b> at the end`:'');
   $('give').textContent=sh(amt*P.payYears);$('get').textContent=sh(total);
-  $('kfCover').textContent=lakh(m.cover)+' Life Cover';
-  $('kfTax').textContent=amt>P.taxLimit
+  put('kfCover',lakh(m.cover)+' Life Cover');
+  put('kfTax',amt>P.taxLimit
     ?`Premium above ${sh(P.taxLimit)} a year: income and maturity become taxable. Ask Manoj how to structure it.`
-    :`Save up to ${lakh((total-amt*P.payYears)*0.312)} in tax. Income and maturity are tax-free.`;
+    :`Save up to ${lakh((total-amt*P.payYears)*0.312)} in tax. Income and maturity are tax-free.`);
   const steps=[
     ['c-blue',age,'Start paying',`<span class="amt">${sh(amt)}</span> a year for ${P.payYears} years`],
     ['c-orange',age+P.payYears,'Stop paying',`Wait just ${P.waitYears} years`],
     ['c-green',age+startYr,'Income starts',`<span class="amt">${inr(m.income)}</span> every year for ${P.incomeYears} years`]];
   if(back)steps.push(['c-purple',age+endYr,'On Maturity',`<span class="lbl">Additional Lump Sum Amount</span><span class="lump">${lakh(back)} at age ${age+endYr}</span>`]);
   $('tl').innerHTML=steps.map(([c,a,t,s])=>`<li class="${c}"><div><div class="dot">${a}</div><div class="tl-age">age</div></div><div class="tl-t"><b>${t}</b><span>${s}</span></div></li>`).join('');
+  if(P.onRender)P.onRender(S,m);
 }
 function setAge(v){const[mn,mx]=AGE[S.who];S.age=Math.min(mx,Math.max(mn,v));render();}
 
@@ -97,9 +102,10 @@ $('form').onsubmit=e=>{
   const when=$('when')?$('when').value:'';
   if($('when')&&!when){$('fWhen').classList.add('err');$('when').focus();return;}
   if(when){try{sessionStorage.setItem('av_invest_timing',when)}catch(x){}try{window.gtag&&gtag('event','invest_timing',{timing:when,page:location.pathname})}catch(x){}}
+  if(P.leadEvent){try{window.gtag&&gtag('event',P.leadEvent)}catch(x){}}
   const m=model(S.age,S.amt),who={self:'Myself',spouse:'Spouse',child:'Child',parent:'Parent'}[S.who];
   const t=[`Hi Manoj 👋 I checked the *${P.name}* on your website.`,'',
-    `Name: ${n}`,`City: ${$('city').value.trim()||'-'}`,`I am: ${$('occ').value}`,`Yearly income: ${$('inc').value}`,'',
+    `Name: ${n}`,`City: ${$('city').value.trim()||'-'}`,...($('occ')?[`I am: ${$('occ').value}`]:[]),...($('inc')?[`Yearly income: ${$('inc').value}`]:[]),...(when?[`Planning to invest: ${when}`]:[]),'',
     `Plan for: ${who} (age ${S.age})`,`Invest: ${inr(S.amt)} per year for ${P.payYears} years`,`Income shown: ${inr(m.income)} per year for ${P.incomeYears} years`,'',
     `Please explain the plan and share my exact quote. [${P.id}]`].join('\n');
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');
