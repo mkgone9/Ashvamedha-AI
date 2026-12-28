@@ -3,6 +3,11 @@
  "trailingSlash": false,
  "redirects": [
   {
+   "source": "/childgift",
+   "destination": "/child-gift",
+   "permanent": false
+  },
+  {
    "source": "/familyincome",
    "destination": "/insurance/family-income-plan",
    "permanent": false
