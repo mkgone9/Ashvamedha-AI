@@ -99,6 +99,7 @@ $('name').oninput=()=>$('fName').classList.remove('err');
 $('form').onsubmit=e=>{
   e.preventDefault();const n=$('name').value.trim();
   if(!n){$('fName').classList.add('err');$('name').focus();return;}
+  if($('inc')&&!$('inc').value){$('fInc').classList.add('err');$('inc').focus();return;}
   const when=$('when')?$('when').value:'';
   if($('when')&&!when){$('fWhen').classList.add('err');$('when').focus();return;}
   if(when){try{sessionStorage.setItem('av_invest_timing',when)}catch(x){}try{window.gtag&&gtag('event','invest_timing',{timing:when,page:location.pathname})}catch(x){}}
